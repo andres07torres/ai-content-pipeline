@@ -1,0 +1,493 @@
+{
+  "name": "Publicador Diario Videos IA",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "id": "ebcb7ce1-1229-4a9f-97ca-6f3e9a11cbc0",
+      "name": "Disparador Diario",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -768,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const catalog = [\n  {\n    topic: \"Índices compuestos y planes EXPLAIN ANALYZE en PostgreSQL\",\n    stack: [\"postgresql\", \"python\"],\n    hashtags: \"#PostgreSQL #SQL #BasesDeDatos #Backend #DevTips\"\n  },\n  {\n    topic: \"Prevención de consultas N+1 en APIs con FastAPI y SQLAlchemy\",\n    stack: [\"fastapi\", \"python\", \"postgresql\"],\n    hashtags: \"#FastAPI #Python #PostgreSQL #Backend #DevTips\"\n  },\n  {\n    topic: \"Rate Limiting distribuido con Token Bucket en Redis\",\n    stack: [\"redis\", \"nginx\", \"nodejs\"],\n    hashtags: \"#Redis #NGINX #NodeJS #APIs #DevTips\"\n  },\n  {\n    topic: \"Colas de mensajes e idempotencia con RabbitMQ y Workers\",\n    stack: [\"rabbitmq\", \"python\", \"docker\"],\n    hashtags: \"#RabbitMQ #Python #Docker #Microservicios #DevTips\"\n  },\n  {\n    topic: \"Estrategias de caché: Cache-Aside vs Write-Through en Redis\",\n    stack: [\"redis\", \"postgresql\", \"go\"],\n    hashtags: \"#Redis #PostgreSQL #Golang #Rendimiento #DevTips\"\n  },\n  {\n    topic: \"Bloqueos optimistas vs pesimistas en transacciones SQL\",\n    stack: [\"postgresql\", \"mysql\"],\n    hashtags: \"#PostgreSQL #MySQL #SQL #Concurrencia #DevTips\"\n  },\n  {\n    topic: \"Patrón Circuit Breaker y reintentos con Exponential Backoff\",\n    stack: [\"go\", \"nginx\", \"prometheus\"],\n    hashtags: \"#Golang #NGINX #Microservicios #Resiliencia #DevTips\"\n  },\n  {\n    topic: \"Paginación por Cursor vs OFFSET en tablas de millones de filas\",\n    stack: [\"postgresql\", \"typescript\", \"nodejs\"],\n    hashtags: \"#PostgreSQL #TypeScript #NodeJS #APIs #DevTips\"\n  },\n  {\n    topic: \"Pool de conexiones con PgBouncer bajo alta concurrencia\",\n    stack: [\"postgresql\", \"docker\", \"linux\"],\n    hashtags: \"#PostgreSQL #Docker #Linux #DevOps #DevTips\"\n  },\n  {\n    topic: \"Autenticación segura con JWT y rotación de Refresh Tokens\",\n    stack: [\"nodejs\", \"typescript\", \"redis\"],\n    hashtags: \"#JWT #NodeJS #TypeScript #Redis #SeguridadWeb #DevTips\"\n  },\n  {\n    topic: \"Webhooks resilientes con firmas HMAC y Dead Letter Queues\",\n    stack: [\"python\", \"fastapi\", \"rabbitmq\"],\n    hashtags: \"#Python #FastAPI #RabbitMQ #Webhooks #DevTips\"\n  },\n  {\n    topic: \"Particionamiento declarativo de tablas por fecha en PostgreSQL\",\n    stack: [\"postgresql\", \"linux\"],\n    hashtags: \"#PostgreSQL #BasesDeDatos #DataEngineering #DevTips\"\n  },\n  {\n    topic: \"Prevención de Cache Stampede con bloqueo probabilístico\",\n    stack: [\"redis\", \"python\", \"fastapi\"],\n    hashtags: \"#Redis #Python #FastAPI #AltaDisponibilidad #DevTips\"\n  },\n  {\n    topic: \"Arquitectura Event-Driven con Apache Kafka y patrón Outbox\",\n    stack: [\"kafka\", \"postgresql\", \"docker\"],\n    hashtags: \"#ApacheKafka #PostgreSQL #Docker #Arquitectura #DevTips\"\n  },\n  {\n    topic: \"Optimización de imágenes Docker multi-stage en producción\",\n    stack: [\"docker\", \"linux\", \"python\"],\n    hashtags: \"#Docker #Linux #Contenedores #DevOps #DevTips\"\n  },\n  {\n    topic: \"Migraciones de base de datos sin tiempo de inactividad\",\n    stack: [\"postgresql\", \"kubernetes\", \"docker\"],\n    hashtags: \"#PostgreSQL #Kubernetes #Docker #ZeroDowntime #DevTips\"\n  },\n  {\n    topic: \"Observabilidad real: Logs JSON, Métricas Prometheus y Trazas\",\n    stack: [\"prometheus\", \"docker\", \"go\"],\n    hashtags: \"#Prometheus #Docker #Golang #Observabilidad #DevTips\"\n  },\n  {\n    topic: \"Control de Race Conditions en reservas e inventario con SELECT FOR UPDATE\",\n    stack: [\"postgresql\", \"php\"],\n    hashtags: \"#PostgreSQL #PHP #Symfony #Backend #DevTips\"\n  },\n  {\n    topic: \"Búsqueda de texto completo ultrarrápida con índices GIN en PostgreSQL\",\n    stack: [\"postgresql\", \"fastapi\"],\n    hashtags: \"#PostgreSQL #FastAPI #SQL #SearchEngine #DevTips\"\n  },\n  {\n    topic: \"Reverse Proxy, compresión Brotli y caché de borde con NGINX\",\n    stack: [\"nginx\", \"linux\", \"docker\"],\n    hashtags: \"#NGINX #Linux #Docker #WebPerformance #DevTips\"\n  },\n  {\n    topic: \"Prevención de Deadlocks en transacciones concurrentes de pagos\",\n    stack: [\"mysql\", \"postgresql\", \"nodejs\"],\n    hashtags: \"#MySQL #PostgreSQL #NodeJS #Transacciones #DevTips\"\n  },\n  {\n    topic: \"Seguridad en APIs REST: mitigación de IDOR y Mass Assignment\",\n    stack: [\"php\", \"fastapi\", \"typescript\"],\n    hashtags: \"#Ciberseguridad #APIs #PHP #Python #OWASP #DevTips\"\n  },\n  {\n    topic: \"Modelado de documentos vs referencias en MongoDB de alto tráfico\",\n    stack: [\"mongodb\", \"nodejs\", \"typescript\"],\n    hashtags: \"#MongoDB #NoSQL #NodeJS #TypeScript #DevTips\"\n  },\n  {\n    topic: \"Resolvers eficientes y DataLoader para evitar N+1 en GraphQL\",\n    stack: [\"graphql\", \"typescript\", \"nodejs\"],\n    hashtags: \"#GraphQL #TypeScript #NodeJS #Backend #DevTips\"\n  },\n  {\n    topic: \"Despliegues Rolling Update y Healthchecks en Kubernetes\",\n    stack: [\"kubernetes\", \"docker\", \"linux\"],\n    hashtags: \"#Kubernetes #Docker #Linux #CloudNative #DevTips\"\n  },\n  {\n    topic: \"Procesamiento asíncrono de archivos pesados con Streams en Node.js\",\n    stack: [\"nodejs\", \"typescript\", \"linux\"],\n    hashtags: \"#NodeJS #TypeScript #Linux #Backend #DevTips\"\n  },\n  {\n    topic: \"Hardening básico de servidores Linux y contenedores en producción\",\n    stack: [\"linux\", \"docker\", \"nginx\"],\n    hashtags: \"#Linux #Docker #NGINX #SysAdmin #Seguridad #DevTips\"\n  },\n  {\n    topic: \"Workers concurrentes con Goroutines y Channels en Go\",\n    stack: [\"go\", \"redis\", \"docker\"],\n    hashtags: \"#Golang #Redis #Docker #Concurrencia #DevTips\"\n  },\n  {\n    topic: \"Colas diferidas y tareas programadas resilientes en Symfony y PHP\",\n    stack: [\"php\", \"rabbitmq\", \"mysql\"],\n    hashtags: \"#PHP #Symfony #RabbitMQ #MySQL #DevTips\"\n  },\n  {\n    topic: \"Sincronización Offline-First y resolución de conflictos en móviles\",\n    stack: [\"postgresql\", \"fastapi\", \"typescript\"],\n    hashtags: \"#OfflineFirst #FastAPI #PostgreSQL #ArquitecturaMovil #DevTips\"\n  },\n  {\n    topic: \"Aislamiento de redes internas y volúmenes seguros en Docker Compose\",\n    stack: [\"docker\", \"linux\", \"postgresql\"],\n    hashtags: \"#Docker #DockerCompose #Linux #DevOps #DevTips\"\n  },\n  {\n    topic: \"Estrategias de Read Replicas y balanceo de lectura en bases de datos\",\n    stack: [\"postgresql\", \"nginx\", \"prometheus\"],\n    hashtags: \"#PostgreSQL #NGINX #Escalabilidad #Arquitectura #DevTips\"\n  }\n];\n\nconst state = $getWorkflowStaticData('global');\nif (!Array.isArray(state.usedTopics)) {\n  state.usedTopics = [];\n}\n\nlet available = catalog.filter(item => !state.usedTopics.includes(item.topic));\n\nif (available.length === 0) {\n  const lastUsed = state.usedTopics[state.usedTopics.length - 1];\n  state.usedTopics = [];\n  available = catalog.filter(item => item.topic !== lastUsed);\n}\n\nconst selected = available[Math.floor(Math.random() * available.length)];\nstate.usedTopics.push(selected.topic);\n\nreturn [{\n  json: {\n    topic: selected.topic,\n    tech_stack: selected.stack,\n    tech_hashtags: selected.hashtags\n  }\n}];"
+      },
+      "id": "baea074a-776e-446d-931d-7cd7bfb94c20",
+      "name": "Seleccionar Tema",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -544,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "TU_GEMINI_API_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "contents",
+              "value": "={{ [{ parts: [{ text: \"Eres un Staff Software Engineer creando una cápsula técnica de nivel producción (70-85 segundos) exclusivamente sobre: '\" + $json.topic + \"'. Devuelve ÚNICAMENTE un JSON válido sin bloques markdown con esta estructura exacta: {\\\"video_title\\\":\\\"Título atractivo y específico (máx 65 caracteres)\\\",\\\"description\\\":\\\"Texto completo para Facebook con 1 gancho técnico, 2 puntos clave, 1 pregunta de debate y al final estos hashtags: \" + $json.tech_hashtags + \"\\\",\\\"scenes\\\":[{\\\"tag\\\":\\\"01 · INCIDENTE EN PRODUCCIÓN\\\",\\\"title\\\":\\\"Título editorial (máx 42 caracteres)\\\",\\\"subtitle\\\":\\\"Escenario real con métricas (máx 68 caracteres)\\\",\\\"narration\\\":\\\"Narración técnica de 22 a 30 palabras en español neutro.\\\",\\\"tech_icons\\\":\" + JSON.stringify($json.tech_stack) + \",\\\"metric\\\":{\\\"label\\\":\\\"LATENCIA P99\\\",\\\"before\\\":\\\"3.4s\\\",\\\"after\\\":\\\"19ms\\\"},\\\"diagram\\\":{\\\"nodes\\\":[{\\\"label\\\":\\\"API\\\",\\\"sub\\\":\\\"5k req/s\\\",\\\"tech\\\":\\\"nginx\\\",\\\"color\\\":\\\"blue\\\"},{\\\"label\\\":\\\"Caché\\\",\\\"sub\\\":\\\"1.2ms\\\",\\\"tech\\\":\\\"redis\\\",\\\"color\\\":\\\"green\\\"},{\\\"label\\\":\\\"DB\\\",\\\"sub\\\":\\\"18ms\\\",\\\"tech\\\":\\\"postgresql\\\",\\\"color\\\":\\\"amber\\\"}],\\\"arrows\\\":[\\\"1. Consulta\\\",\\\"2. Resultado\\\"]},\\\"comparison\\\":null,\\\"code_lang\\\":\\\"LENGUAJE · Tecnología\\\",\\\"code\\\":\\\"Código realista de producción de 7 a 10 líneas (máx 44 caracteres por línea).\\\",\\\"bullets\\\":[\\\"Detalle técnico con métrica real.\\\",\\\"Regla práctica en sistemas de alto tráfico.\\\"],\\\"takeaway\\\":\\\"Decisión arquitectónica accionable (máx 92 caracteres).\\\"}]}. Reglas: 1) Todo centrado al 100% en '\" + $json.topic + \"'. 2) Exactamente 6 escenas: 1-Incidente real con código + 2 bullets; 2-Comparativa Antes vs Después ('comparison' con bad_title, bad_items[3], good_title, good_items[3] + 3 bullets, sin diagram/code); 3-Arquitectura ('diagram' con 3 nodos + 2 bullets); 4-Implementación en código productivo (8-10 líneas + 2 bullets); 5-Caso límite o antipatrón ('diagram' o 'code' + 2 bullets); 6-Regla de oro y observabilidad + 2 bullets. 3) Usa slugs reales en minúsculas en tech_icons y tech (postgresql, redis, docker, python, fastapi, rabbitmq, nginx, kubernetes, nodejs, go, linux, mysql, mongodb, prometheus, kafka, php, typescript, graphql). 4) Tildes y puntuación impecables en español.\" }] }] }}"
+            },
+            {
+              "name": "=generationConfig",
+              "value": "={{ { temperature: 0.72, responseMimeType: \"application/json\" } }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3b1d75ca-895c-4240-92df-43bfc5860ce8",
+      "name": "Gemini 3.5 Flash-Lite",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -320,
+        -80
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawText = $input.first().json.candidates[0].content.parts[0].text;\nlet cleanJson = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();\n\nconst firstBrace = cleanJson.indexOf('{');\nconst lastBrace = cleanJson.lastIndexOf('}');\nif (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {\n  cleanJson = cleanJson.slice(firstBrace, lastBrace + 1);\n}\n\nfunction parseGeminiJson(text) {\n  try {\n    return JSON.parse(text);\n  } catch (err) {\n    // Repara barras invertidas inválidas (\\d, \\s, \\', \\users) y comas colgantes\n    const repaired = text\n      .replace(/\\\\(.)/gs, (match, nextChar, offset) => {\n        if ('\"\\\\/bfnrt'.includes(nextChar)) return match;\n        if (nextChar === 'u' && /^[0-9a-fA-F]{4}$/.test(text.slice(offset + 2, offset + 6))) {\n          return match;\n        }\n        return '\\\\\\\\' + nextChar;\n      })\n      .replace(/,\\s*([}\\]])/g, '$1');\n    return JSON.parse(repaired);\n  }\n}\n\nlet parsed = parseGeminiJson(cleanJson);\nif (Array.isArray(parsed)) parsed = parsed[0] || {};\n\nconst temaNode = $('Seleccionar Tema').first().json;\nconst topic = temaNode.topic || \"Arquitectura de Software\";\nconst requiredHashtags = temaNode.tech_hashtags || \"#IngenieriaDeSoftware #Backend #DevTips\";\n\nconst videoTitle = (parsed.video_title || topic).trim();\nlet description = (parsed.description || `${videoTitle}\\n\\n${requiredHashtags}`).trim();\n\nconst missingTags = requiredHashtags\n  .split(/\\s+/)\n  .filter(tag => tag.startsWith('#') && !description.toLowerCase().includes(tag.toLowerCase()));\n\nif (missingTags.length > 0) {\n  description = `${description}\\n\\n${missingTags.join(' ')}`;\n}\n\nreturn [{\n  json: {\n    topic,\n    video_title: videoTitle,\n    description,\n    voice: \"es-MX-JorgeNeural\",\n    scenes: (parsed.scenes || []).map(s => ({\n      tag: s.tag || \"\",\n      title: s.title || topic,\n      subtitle: s.subtitle || \"\",\n      narration: s.narration || s.title,\n      tech_icons: Array.isArray(s.tech_icons) ? s.tech_icons : (temaNode.tech_stack || []),\n      metric: s.metric || null,\n      diagram: s.diagram || null,\n      comparison: s.comparison || null,\n      code_lang: s.code_lang || \"CODE\",\n      code: s.code || \"\",\n      bullets: Array.isArray(s.bullets) ? s.bullets : [],\n      takeaway: s.takeaway || \"\"\n    }))\n  }\n}];"
+      },
+      "id": "94a84aa1-651c-4247-88fb-7c1d7ab476e7",
+      "name": "Parsear Guion",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -96,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://video-renderer:8000/render",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ topic: $json.topic || $('Seleccionar Tema').first().json.topic || 'Ingeniería de Software', voice: $json.voice || 'es-MX-JorgeNeural', scenes: $json.scenes }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "becc5520-bbee-4ba6-8dac-d22a12634f94",
+      "name": "Renderizar Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        128,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "fileSelector": "={{ $json.file_path }}",
+        "options": {}
+      },
+      "id": "6b6687f3-ce61-496e-9775-50201cc64226",
+      "name": "Leer MP4 de Disco",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        352,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "cond-duracion-90s",
+              "leftValue": "={{ $('Renderizar Video').item.json.duration_seconds }}",
+              "rightValue": 90,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "dab2e823-664d-4031-a90b-56c178f26be7",
+      "name": "Duracion <= 90s?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        576,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v27.0/TU_FACEBOOK_PAGE_ID/video_reels",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "upload_phase",
+              "value": "start"
+            },
+            {
+              "name": "access_token",
+              "value": "TU_FACEBOOK_PAGE_TOKEN"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "01b01185-7403-45bd-ad83-bf14c79d6886",
+      "name": "Reel 1 - Iniciar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "0d713953-33fe-4205-b1f3-344006f6f10e",
+      "name": "Combinar Binario y ID",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1024,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://rupload.facebook.com/video-upload/v27.0/{{ $json.video_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "OAuth TU_FACEBOOK_PAGE_TOKEN"
+            },
+            {
+              "name": "offset",
+              "value": "0"
+            },
+            {
+              "name": "file_size",
+              "value": "={{ $('Renderizar Video').item.json.file_size_bytes }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "id": "102e028d-2552-44ad-8376-672a13cd5e36",
+      "name": "Reel 2 - Subir Binario",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1248,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v27.0/TU_FACEBOOK_PAGE_ID/video_reels",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "upload_phase",
+              "value": "finish"
+            },
+            {
+              "name": "video_id",
+              "value": "={{ $('Reel 1 - Iniciar').item.json.video_id }}"
+            },
+            {
+              "name": "video_state",
+              "value": "PUBLISHED"
+            },
+            {
+              "name": "description",
+              "value": "=={{ $('Parsear Guion').first().json.description }}"
+            },
+            {
+              "name": "access_token",
+              "value": "TU_FACEBOOK_PAGE_TOKEN"
+            },
+            {
+              "name": "title",
+              "value": "=={{ $('Parsear Guion').first().json.video_title }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "707f7d6a-956e-4aa3-9ed1-dd727a91f30a",
+      "name": "Reel 3 - Publicar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1472,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph-video.facebook.com/v27.0/TU_FACEBOOK_PAGE_ID/videos",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "source",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "title",
+              "value": "=={{ $('Parsear Guion').first().json.video_title }}"
+            },
+            {
+              "name": "description",
+              "value": "=={{ $('Parsear Guion').first().json.video_title }}"
+            },
+            {
+              "name": "access_token",
+              "value": "TU_FACEBOOK_PAGE_TOKEN"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5eb2aba2-f429-4f22-bd19-caa290ae7f3c",
+      "name": "Publicar Video (>90s)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1472,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=http://video-renderer:8000/videos/{{ $('Renderizar Video').item.json.file_name }}",
+        "options": {}
+      },
+      "id": "429cfe8c-edd0-4a53-8823-ec275d2e4135",
+      "name": "Limpiar Archivo Temporal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1696,
+        -64
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Disparador Diario": {
+      "main": [
+        [
+          {
+            "node": "Seleccionar Tema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seleccionar Tema": {
+      "main": [
+        [
+          {
+            "node": "Gemini 3.5 Flash-Lite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini 3.5 Flash-Lite": {
+      "main": [
+        [
+          {
+            "node": "Parsear Guion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parsear Guion": {
+      "main": [
+        [
+          {
+            "node": "Renderizar Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Renderizar Video": {
+      "main": [
+        [
+          {
+            "node": "Leer MP4 de Disco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer MP4 de Disco": {
+      "main": [
+        [
+          {
+            "node": "Duracion <= 90s?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duracion <= 90s?": {
+      "main": [
+        [
+          {
+            "node": "Reel 1 - Iniciar",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Combinar Binario y ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Publicar Video (>90s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reel 1 - Iniciar": {
+      "main": [
+        [
+          {
+            "node": "Combinar Binario y ID",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Combinar Binario y ID": {
+      "main": [
+        [
+          {
+            "node": "Reel 2 - Subir Binario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reel 2 - Subir Binario": {
+      "main": [
+        [
+          {
+            "node": "Reel 3 - Publicar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reel 3 - Publicar": {
+      "main": [
+        [
+          {
+            "node": "Limpiar Archivo Temporal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publicar Video (>90s)": {
+      "main": [
+        [
+          {
+            "node": "Limpiar Archivo Temporal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "56ca0825-757d-4b77-9059-d0ac42be58b4",
+  "meta": {},
+  "nodeGroups": [],
+  "id": "LthIQ4u75Ld7j0nL",
+  "tags": []
+}

@@ -1,0 +1,7 @@
+.env
+*.mp4
+n8n_data/
+videos/
+icons_cache/
+__pycache__/
+*.pyc
